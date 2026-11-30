@@ -41,7 +41,9 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "artifactName": "Driftshare-Setup-${version}.exe"
+      "artifactName": "Driftshare-Setup-${version}.exe",
+      "perMachine": true,
+      "include": "build/installer.nsh"
     }
   }
 }
