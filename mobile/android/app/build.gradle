@@ -16,8 +16,26 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Play upload key: point DRIFTSHARE_KEYSTORE_PROPERTIES at a keystore.properties
+    // (storeFile, storePassword, keyAlias, keyPassword) kept outside the repo.
+    def keystorePropsFile = file(System.getenv("DRIFTSHARE_KEYSTORE_PROPERTIES") ?: "../keystore.properties")
+    signingConfigs {
+        if (keystorePropsFile.exists()) {
+            release {
+                def p = new Properties()
+                keystorePropsFile.withInputStream { p.load(it) }
+                storeFile file(p.storeFile)
+                storePassword p.storePassword
+                keyAlias p.keyAlias
+                keyPassword p.keyPassword
+            }
+        }
+    }
     buildTypes {
         release {
+            if (keystorePropsFile.exists()) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

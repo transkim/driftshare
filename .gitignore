@@ -6,3 +6,5 @@ mobile/android/.gradle/
 mobile/android/local.properties
 mobile/android/app/src/main/assets/public/
 *.part
+mobile/android/keystore.properties
+*.jks
